@@ -138,6 +138,18 @@ app-specific assertions and protect sign-in state, traces and screenshots.
 Neither route replaces Tableau API references or independent calculation checks;
 target screenshot baselines establish regressions, not Tableau parity.
 
+Migration intake must explicitly resolve Tableau Cloud/Server source access
+before implementation: hosted workbook/view identity, PAT name (never the secret),
+permitted export/download scope and an approved source-browser capture route.
+A local TWBX or Public link alone is not sufficient. Missing access requires
+an explicit limited-scope decision, not a silently skipped source comparison.
+
+Visual/interaction acceptance includes per-visual source-versus-target hover
+and tooltip checks: enabled/disabled states, fields/calculated values and formats,
+viz-in-tooltip, hover actions/highlights, dismissal and changed-filter scope.
+Missing features or fixed-panel substitutions must be disclosed and reviewed;
+a tooltip that merely appears is not a parity pass.
+
 The engineering, export and validation references also include generalized
 lessons from the migrations: captured-model forecast/refit boundaries, physical
 row multiplicity, LOD/window/filter/blank semantics, export routing, transport

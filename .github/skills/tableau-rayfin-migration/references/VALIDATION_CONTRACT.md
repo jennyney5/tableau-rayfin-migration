@@ -39,6 +39,10 @@ Enumerate each used worksheet/metric across:
 - Date boundaries, partial periods, source anchors and prior-period rules.
 - LOD context, nonempty daily marks, window partitions, INDEX restarts and ties.
 - Totals/subtotals, maximum labels, shares, tooltips and display formatting.
+- Per-visual hover/tooltip enabled and disabled states, content/mark identity,
+  viz-in-tooltip dependencies, hover-triggered highlight/filter actions,
+  dismissal/reset and changed-state scope. Apply the required checklist in
+  [Browser validation](BROWSER_VALIDATION.md), not a tooltip-visibility smoke test.
 
 Capture overview and detail scopes independently. If Tableau navigation does not
 forward a filter, the source-equivalent detail case must remain unfiltered.
@@ -51,6 +55,12 @@ Compare those returned columns directly to the reference, not reconstructed
 proxies calculated from an average/deviation or another subset of the result.
 Keep any backend query-variable implementation in the actual app factory and
 exercise that factory for both the saved and discriminating nondefault states.
+Keep a per-visual interaction coverage ledger with source version/state, mark
+key, source and target evidence, expected/observed content and action outcomes,
+route and status. Missing source hover evidence stays unverified; omitted
+features and intentional substitutions require explicit owner review and block
+the affected acceptance gate until resolved or accepted as declared deviations.
+An accepted changed interaction is not identical source behavior.
 
 ## Numeric comparisons
 

@@ -36,6 +36,48 @@ because this route is now documented.
 If a gate is unavailable, obtain a scope decision or leave it blocked. Successful
 browser acceptance does not erase numerical residuals or certify missing states.
 
+## Required per-visual hover and tooltip validation
+
+Create a worksheet/visual interaction inventory before implementing target
+behavior. Inspect source definitions and observe the source at declared states,
+or use independent versioned source interaction evidence. A static screenshot,
+CSV export or retained tooltip field alone does not establish hover behavior.
+Cover every distinct visual/interaction type and worksheet-specific override;
+do not infer all tooltip coverage from one working chart.
+
+For each used worksheet/visual, record and compare:
+
+| Check | Required source-versus-target observation |
+|---|---|
+| Trigger and enabled state | Hover, selection or other actual trigger; source-disabled tooltips remain absent, including automatic crosshair/default library tooltips. |
+| Content and mark identity | Title, all source tooltip fields, labels, calculated values, units, date/number/percentage formatting, null/zero handling and the full mark/series key. No stale content from the previously hovered mark. |
+| Embedded content | Viz-in-tooltip sheet(s), their filter/grain/parameter scope, loading and empty/error behavior. A generic text tooltip is not equivalent to an embedded chart. |
+| Actions and highlighting | Hover-triggered highlight/filter actions, affected versus unaffected sheets, legend/series hover and tooltip links/commands when present. Distinguish hover from click/select behavior. |
+| Lifecycle and usability | Move between discriminating marks, leave the mark/visual, clear selection where relevant, and verify dismissal/reset. Check clipping/occlusion near viewport edges and that tooltip behavior does not block intended controls. |
+| Changed states | Repeat representative probes after filters, parameters and drill/navigation changes, including multi-series/layered marks and empty/null cases where present. Verify dependent values and scope, not just tooltip visibility. |
+
+Capture source and target evidence at matching mark keys and states, including
+screenshots with the tooltip visible and assertions/observations of content and
+action outcomes. Numerical tooltip values use the same independent comparison
+and precision rules as chart measures. Offscreen support worksheets used only
+in tooltips remain part of the dependency and coverage inventory.
+
+In Playwright, explicitly hover the intended mark with a stable supported
+locator, wait for the expected tooltip/action result and assert its actual
+content. For canvas or inaccessible marks, use a supported, verified hit target
+and record its mark identity; do not pretend a wrapper hover proves mark-level
+behavior. Use screenshots and renderer/data evidence where DOM assertions are
+insufficient. In Computer Use, observe the same mark transitions and outcomes
+through the approved tool and retain equivalent scenario evidence.
+
+Record each feature as pass, fail, unverified, not applicable with source
+evidence, or owner-accepted deviation. If a source feature cannot be recreated,
+name it explicitly (for example, replaced viz-in-tooltip or unavailable tooltip
+action) and obtain approval for the changed interaction. Do not silently omit
+it, substitute a fixed panel, or certify full parity from default chart hovers.
+Missing required source evidence or a failing required hover/tooltip scenario
+blocks the corresponding visual/interaction acceptance gate.
+
 ## Option A: Playwright
 
 Use the app's installed validation guidance and runner conventions. Add a

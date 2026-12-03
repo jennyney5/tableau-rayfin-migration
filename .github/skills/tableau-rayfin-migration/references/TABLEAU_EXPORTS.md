@@ -1,5 +1,40 @@
 # Tableau reference exports
 
+## Mandatory source-access intake
+
+Before implementing a migration, resolve the following with the user. Reuse
+already confirmed inputs; ask for missing fields together rather than silently
+continuing with only a TWBX or Public URL.
+
+| Input | What to request or verify |
+|---|---|
+| Hosted source | Exact Tableau Cloud/Server workbook/view URL. If unavailable, ask for HTTPS server origin, site content URL slug (empty for the default Server site), workbook content URL and intended dashboard/view. Do not confuse display names with content URLs. |
+| Source identity | Approved local package and its relationship to the hosted workbook/extract version; establish provenance before comparisons. |
+| API authentication | PAT name only and confirmation that the user can configure the secret through the hidden local setup command or approved secret store. Never ask for a secret in chat/forms or include it in JSON. |
+| Permissions | Authorized workbook/view/export scope and download permission where source-equivalence verification requires it. Do not assume administrator rights or request blanket access. |
+| Interactive source capture | Approved Playwright or Computer Use route, user-completed sign-in if needed, or existing independent screenshots/interaction records tied to the exact source version and states. API exports do not include hover behavior. |
+| No hosted copy | Ask whether an authorized private Cloud/Server publication can be created, and obtain its target and explicit upload permission separately. Do not automatically publish a local package or use Tableau Public for private data. |
+
+Example intake wording:
+
+> Before I implement the migration, provide the Tableau Cloud/Server workbook
+> URL (or server/site/workbook/view details), PAT name only, and the permitted
+> export/download scope. I will direct you to enter the PAT secret locally,
+> never here. For source hover and tooltip checks, confirm an approved browser
+> capture route or provide versioned source interaction evidence. If there is
+> no hosted copy, identify an approved private publishing target or explicitly
+> choose a limited-scope migration with unresolved parity gates.
+
+After intake, verify actual authorized source discovery/export access. A browser
+sign-in does not establish REST access, and working REST exports do not establish
+browser interaction access. Preserve both outcomes separately.
+
+If access or references are unavailable, explain the blocked layers and obtain
+an explicit scope decision before proceeding with implementation. Local
+inventory may continue read-only. Never label local formula reconstruction,
+invented expected tooltips or a target-only screenshot as independent Tableau
+validation. Full certification remains blocked until required evidence exists.
+
 ## Supported route
 
 Use the official Tableau Server Client SDK against a user-approved Tableau
