@@ -34,18 +34,42 @@ behavior; never inherit another migration's IDs, formulas, filters or totals.
   load the app's generated Rayfin capability/deployment/validation guidance.
   Discover applicable MCP tools first. Use connected modeling MCP preferentially
   for model inspection/authoring; follow the model skill's deployment exception.
+- Resolve the required and conditional dependencies in
+  [Skill dependencies](references/DEPENDENCIES.md) before the affected phase.
+  These are external skill dependencies, not copies bundled or automatically
+  installed by this repository. Record missing capabilities explicitly.
+- If no Rayfin app exists, follow
+  [Rayfin bootstrap](references/RAYFIN_BOOTSTRAP.md) for the pinned CLI package,
+  feed, runtime, scaffolding command and generated-guidance handoff. Do not
+  require generated app files before creating the app.
+- Select Playwright, Computer Use or an explicitly recorded hybrid route using
+  [Browser validation](references/BROWSER_VALIDATION.md). Both routes require
+  approved authentication and the same acceptance scenarios.
 
 ## Workflow
 
 1. **Establish scope and provenance.** Reuse confirmed choices. Ask only for
    missing source URL/package, target type, approved write boundary and required
-   acceptance scenarios. Hash immutable originals. Keep every run's evidence
+   acceptance scenarios. **Before implementation, explicitly resolve Tableau
+   Cloud/Server access.** If not already established, prompt for the hosted
+   workbook/view URL (or server origin, site content URL slug and workbook/view
+   identity), PAT name only, export/download permission scope, and approved
+   source-browser capture route. Direct the user to hidden local credential
+   setup; never request a PAT secret in chat. A local TWBX or Tableau Public URL
+   alone does not satisfy this gate. If no hosted copy exists, ask for a private
+   publishing target and separate upload authorization, or an explicit
+   limited-scope decision. Do not silently skip independent source capture and
+   proceed as a validated migration. See the intake checklist in
+   [Tableau reference exports](references/TABLEAU_EXPORTS.md).
+   Hash immutable originals. Keep every run's evidence
    separate; never replace the independent source with reconstructed results.
 2. **Inventory before translation.** Run the generic audit from
    [Toolkit commands](references/TOOLKIT_COMMANDS.md) when available, or equivalent
    extraction tools. Review formulas, source columns/types, parameters,
    worksheet overrides, context filters, relationships,
-   actions and layouts. Flag unresolved dependencies and unsupported constructs.
+   actions and layouts. Inventory hover behavior, tooltip enablement/content,
+   viz-in-tooltip sheets and hover-triggered actions for every used worksheet.
+   Flag unresolved dependencies and unsupported constructs.
    Do not infer missing measures by subtracting formula and target-measure counts.
 3. **Capture Tableau's own outputs.** Follow
    [Tableau reference exports](references/TABLEAU_EXPORTS.md). Enumerate source
@@ -54,6 +78,9 @@ behavior; never inherit another migration's IDs, formulas, filters or totals.
    including sheets not listed as standalone views. On older versions, use
    exposed individual worksheets. Record missing/error parts, unsupported
    actions and rounded exports as gaps. First-sheet dashboard CSV is not enough.
+   Capture source hover/tooltip/action behavior interactively or use independently
+   recorded source evidence bound to the same workbook/state; CSV exports and
+   workbook XML alone do not prove runtime interaction behavior.
 4. **Create a reviewed translation contract.** For every used calculation and
    worksheet, map source dependencies, grain, filtering, parameter/date behavior,
    LOD/table-calculation addressing, target expression and independent test.
@@ -71,9 +98,13 @@ behavior; never inherit another migration's IDs, formulas, filters or totals.
    never delete/recreate duplicates automatically. Validate deployed expressions
    and query actual measures, not just local formula copies.
 7. **Build the Rayfin dashboard.** Read the generated capability router and
-   installed version-matched docs. Apply required packs serially. Bind verified
+   installed version-matched docs; bootstrap a missing app using the reference
+   above first. Apply required packs serially. Bind verified
    live query shapes; implement source worksheet-specific filter/action scope,
-   navigation, tooltips, reference lines, labels, formatting and date semantics.
+   navigation, hover/highlight behavior, tooltips (including embedded views and
+   actions where present), reference lines, labels, formatting and date semantics.
+   A generic chart tooltip or fixed detail panel is not automatically equivalent
+   to Tableau's behavior; record missing features and obtain approval for changes.
    Preserve protected assets, delegated authorization and visible failure states.
    No mock or stale values may masquerade as live business data.
 8. **Validate before publication.** Use
@@ -82,13 +113,18 @@ behavior; never inherit another migration's IDs, formulas, filters or totals.
    actual app query factories, and local UI/error-state checks where supported.
    Complete deployed browser and viewer acceptance in step 9.
    Test empty results, ties, date boundaries and changed parameter/filter states.
+   Require per-visual source-versus-target hover/tooltip checks from
+   [Browser validation](references/BROWSER_VALIDATION.md), including content,
+   formatting, scope, trigger, dismissal and disabled-tooltip negative cases.
    Keep exact, display-resolution and approved-tolerance results separate.
 9. **Deploy and exercise the real app.** Publish only to the approved Fabric
    item/environment using version-matched deployment guidance. Verify server
    deployment status, live data connectivity, authenticated browser behavior,
    filters/actions, rendering, responsiveness, reload and representative viewer
-   access. Capture evidence against the exact deployed version; build success
-   alone does not establish a working app.
+   access. Prefer repeatable Playwright tests for browser acceptance; Computer
+   Use is an alternative when available and approved, not a required product.
+   Record the selected route, actual coverage and evidence against the exact
+   deployed version; build success alone does not establish a working app.
 10. **Publish an honest decision and handoff.** Deliver an evidence index,
    full difference ledger with causes and exact source coordinates, coverage/unsupported-state
    matrix, and release decision. A command completing is not parity. Block
@@ -105,6 +141,7 @@ behavior; never inherit another migration's IDs, formulas, filters or totals.
 | Condition | Required response |
 |---|---|
 | PAT unavailable or creation disabled | Ask the user to enable PATs/create their own token, then run the hidden setup prompt. Never request the secret in chat. |
+| Tableau Cloud/Server details or source interaction evidence missing | Prompt for the nonsecret intake fields and approved capture route before implementation. If unavailable, obtain an explicit limited-scope decision and leave affected numerical/visual/interaction gates blocked or unverified. |
 | Tableau 401/403 or restricted export | Stop; report authentication/permission blocker. Do not bypass it with browser cookies or another identity. |
 | Hidden sheet or dashboard-only result | Try supported 3.30+ `allData` named worksheet parts. If unavailable, record coverage gaps and request approval for exposure/capture. No guessed view IDs or first-sheet substitution. |
 | Header/grain/precision drift | Preserve raw output; review an explicit mapping/contract. Never round/drop/aggregate fields to force agreement. |
@@ -115,6 +152,7 @@ behavior; never inherit another migration's IDs, formulas, filters or totals.
 | Portal appears undeployed | Verify actual server deployment status and refresh stale portal state before recreating or republishing an item. Prove the hosted runtime separately. |
 | Unsupported formula, Delta feature or state | Fail closed at that layer, record evidence and the exact missing capability. |
 | User interrupts browser activity | Yield, preserve partial status, and leave unobserved checks unverified. |
+| Required external skill or browser capability unavailable | Stop the affected phase, report the missing dependency and obtain approved setup or an explicitly equivalent route. Never claim an unavailable check passed. |
 
 ## Output format
 
@@ -158,6 +196,9 @@ Load only the reference needed for the current phase.
 
 | Reference | When to load |
 |---|---|
+| [Rayfin bootstrap](references/RAYFIN_BOOTSTRAP.md) | No generated app exists; install a pinned CLI and scaffold before reading app skills |
+| [Skill dependencies](references/DEPENDENCIES.md) | Required/conditional skills, acquisition boundaries and environment preflight |
+| [Browser validation](references/BROWSER_VALIDATION.md) | Playwright or Computer Use selection, authentication and runtime evidence |
 | [Toolkit commands](references/TOOLKIT_COMMANDS.md) | Optional generic inventory, export and comparison tools; adapter boundaries |
 | [Tableau reference exports](references/TABLEAU_EXPORTS.md) | Authentication, API export and worksheet/state gaps |
 | [Engineering workflow](references/ENGINEERING_WORKFLOW.md) | Data, model or Rayfin implementation |

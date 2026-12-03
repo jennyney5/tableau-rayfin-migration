@@ -68,7 +68,8 @@ deployment occurs. Metadata-only screening is not part of this workflow.
 ## What is included
 
 - The reusable [migration skill](.github/skills/tableau-rayfin-migration/SKILL.md)
-  and four on-demand reference guides.
+  and seven on-demand reference guides, including app bootstrap, dependency setup and browser
+  validation options.
 - A separate evaluation skill, local evaluator, schemas, capability profile,
   seven-family blocker guidance, Public candidate catalog and customer ZIP builder.
 - Generic Python helpers for TWBX inventory, Hyper profiling, authenticated
@@ -96,9 +97,64 @@ Example request:
 > backed by Fabric. Establish independent references, preserve calculations and
 > filter scope, and report discrepancies before accepting the migration.
 
-Fabric/modeling skills and version-matched Rayfin build/deployment guidance are
-external prerequisites, not bundled dependencies. The skill requires explicit
-authorization before cloud writes or publication of source data.
+### Skill dependencies
+
+The migration skill declares external dependencies; it does not automatically
+install or vendor their contents. Follow the
+[dependency contract](.github/skills/tableau-rayfin-migration/references/DEPENDENCIES.md)
+before the affected phase:
+
+- `fabric-cli` for Fabric services and `semantic-model-authoring` for model work.
+- The app's version-matched Rayfin guidance for connectors, analytics, schema
+  discovery, DAX/query design, visuals/interactions, design, validation and deployment.
+- Conditional specialist skills: `dax`, `powerbi-report-cli` for native PBIR,
+  `docx` for Word inputs/outputs, and `skill-author` for maintaining this skill.
+
+Obtain external skills through an approved distribution and record the resolved
+versions/locations. Missing dependencies block the affected phase, not silently
+weaken acceptance. The evaluation-only workflow does not require these migration
+dependencies. Cloud writes and publication still require explicit authorization.
+
+### Create the first Rayfin app
+
+An existing app is not required. Follow
+[Rayfin bootstrap](.github/skills/tableau-rayfin-migration/references/RAYFIN_BOOTSTRAP.md)
+to install project-local `@microsoft/rayfin-cli@2.0.1` using the approved feed,
+verify Node/template/flags, and scaffold `blankapp` with Fabric authentication.
+The guide gives the complete init command and explains package-access blockers,
+cloud-write boundaries and the handoff to generated `AGENTS.md` and
+`capability-router` guidance.
+
+### Browser validation options
+
+Use [Playwright or Computer Use](.github/skills/tableau-rayfin-migration/references/BROWSER_VALIDATION.md)
+against the same approved runtime scenarios. Prefer project-local, versioned
+Playwright tests for repeatability; Playwright MCP is an optional interactive
+route. Computer Use is an alternative when the host provides approved desktop
+control, with explicit observed/unverified coverage. A hybrid route is supported.
+
+No generic browser suite or browser-control integration is bundled. Author
+app-specific assertions and protect sign-in state, traces and screenshots.
+Neither route replaces Tableau API references or independent calculation checks;
+target screenshot baselines establish regressions, not Tableau parity.
+
+Migration intake must explicitly resolve Tableau Cloud/Server source access
+before implementation: hosted workbook/view identity, PAT name (never the secret),
+permitted export/download scope and an approved source-browser capture route.
+A local TWBX or Public link alone is not sufficient. Missing access requires
+an explicit limited-scope decision, not a silently skipped source comparison.
+
+Visual/interaction acceptance includes per-visual source-versus-target hover
+and tooltip checks: enabled/disabled states, fields/calculated values and formats,
+viz-in-tooltip, hover actions/highlights, dismissal and changed-filter scope.
+Missing features or fixed-panel substitutions must be disclosed and reviewed;
+a tooltip that merely appears is not a parity pass.
+
+The engineering, export and validation references also include generalized
+lessons from the migrations: captured-model forecast/refit boundaries, physical
+row multiplicity, LOD/window/filter/blank semantics, export routing, transport
+precision, and assertions against actual formatted chart rendering. No
+report-specific adapters, identities or private acceptance evidence are included.
 
 ## Install the optional helpers
 
