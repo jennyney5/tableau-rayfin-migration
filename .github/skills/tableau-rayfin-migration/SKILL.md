@@ -34,6 +34,13 @@ behavior; never inherit another migration's IDs, formulas, filters or totals.
   load the app's generated Rayfin capability/deployment/validation guidance.
   Discover applicable MCP tools first. Use connected modeling MCP preferentially
   for model inspection/authoring; follow the model skill's deployment exception.
+- Resolve the required and conditional dependencies in
+  [Skill dependencies](references/DEPENDENCIES.md) before the affected phase.
+  These are external skill dependencies, not copies bundled or automatically
+  installed by this repository. Record missing capabilities explicitly.
+- Select Playwright, Computer Use or an explicitly recorded hybrid route using
+  [Browser validation](references/BROWSER_VALIDATION.md). Both routes require
+  approved authentication and the same acceptance scenarios.
 
 ## Workflow
 
@@ -87,8 +94,10 @@ behavior; never inherit another migration's IDs, formulas, filters or totals.
    item/environment using version-matched deployment guidance. Verify server
    deployment status, live data connectivity, authenticated browser behavior,
    filters/actions, rendering, responsiveness, reload and representative viewer
-   access. Capture evidence against the exact deployed version; build success
-   alone does not establish a working app.
+   access. Prefer repeatable Playwright tests for browser acceptance; Computer
+   Use is an alternative when available and approved, not a required product.
+   Record the selected route, actual coverage and evidence against the exact
+   deployed version; build success alone does not establish a working app.
 10. **Publish an honest decision and handoff.** Deliver an evidence index,
    full difference ledger with causes and exact source coordinates, coverage/unsupported-state
    matrix, and release decision. A command completing is not parity. Block
@@ -115,6 +124,7 @@ behavior; never inherit another migration's IDs, formulas, filters or totals.
 | Portal appears undeployed | Verify actual server deployment status and refresh stale portal state before recreating or republishing an item. Prove the hosted runtime separately. |
 | Unsupported formula, Delta feature or state | Fail closed at that layer, record evidence and the exact missing capability. |
 | User interrupts browser activity | Yield, preserve partial status, and leave unobserved checks unverified. |
+| Required external skill or browser capability unavailable | Stop the affected phase, report the missing dependency and obtain approved setup or an explicitly equivalent route. Never claim an unavailable check passed. |
 
 ## Output format
 
@@ -158,6 +168,8 @@ Load only the reference needed for the current phase.
 
 | Reference | When to load |
 |---|---|
+| [Skill dependencies](references/DEPENDENCIES.md) | Required/conditional skills, acquisition boundaries and environment preflight |
+| [Browser validation](references/BROWSER_VALIDATION.md) | Playwright or Computer Use selection, authentication and runtime evidence |
 | [Toolkit commands](references/TOOLKIT_COMMANDS.md) | Optional generic inventory, export and comparison tools; adapter boundaries |
 | [Tableau reference exports](references/TABLEAU_EXPORTS.md) | Authentication, API export and worksheet/state gaps |
 | [Engineering workflow](references/ENGINEERING_WORKFLOW.md) | Data, model or Rayfin implementation |

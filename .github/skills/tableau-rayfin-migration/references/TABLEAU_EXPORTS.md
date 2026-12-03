@@ -115,6 +115,14 @@ external data changes.
   Compare the embedded Hyper bytes, calculation definitions and worksheet
   filters against the approved local package, rather than equating a changed
   container hash with changed business data.
+  If the embedded Hyper files also differ, compare every retained physical
+  table as a typed, duplicate-preserving logical bag and compare the relevant
+  workbook definitions independently. Different Hyper storage layouts alone
+  do not establish changed records; matching aggregate totals are insufficient.
+- An exposed worksheet can be reported with a generic `view` type rather than
+  `worksheet`. Route it only when its exact discovered name belongs to the
+  original worksheet inventory. Preserve the reported type in evidence; do not
+  guess IDs or treat every generic view as a worksheet.
 - Keep sheets exported under different parent dashboards distinct: their context
   can differ. `captured_count` is distinct required worksheet/scenario coverage;
   `exported_csv_count` counts actual files, including repeated dashboard contexts.
@@ -124,9 +132,25 @@ external data changes.
 - CSV exports can differ from manual crosstabs in schema/grain and retain only
   formatted/rounded values. Inspect every measure's resolution. Do not claim
   unrounded precision from a displayed decimal merely because it has no suffix.
+- MIME header parsing can consume leading whitespace in a worksheet name.
+  When raw headers and the original source prove the identity, use an explicitly
+  reviewed adapter mapping from original source name to parsed API part name.
+  Retain both identities and reject collisions; never trim every name or guess
+  aliases by similarity. The bundled exporter does not implement a
+  `worksheet_aliases` configuration option; leave the coverage gap blocked until
+  the reviewed adapter is available. Use the correct dashboard/story context
+  if a standalone worksheet returns no payload, and retain that standalone gap.
+  A text-only dashboard can return a closing multipart boundary with no parts;
+  that is not evidence of empty business data. Select the intended data-bearing
+  parents explicitly rather than weakening multipart or empty-data validation.
 - Duplicate captions in valid API exports must be preserved, not silently
   renamed or dropped. Capture flags them `contract_mapping_required`; the strict
   comparator still requires a reviewed mapping to unique semantic columns.
+- Multiple or overlaid worksheet panes can repeat an identical business key and
+  its values in exported rows. Verify the original pane definitions, the exact
+  multiplicity and equality of every repeated value before mapping to the target
+  mark grain. Retain all original row coordinates and validate every rendered
+  pane; this is not permission to deduplicate source facts or conflicting rows.
 - REST exports do not certify selection actions, navigation, drills, tooltips,
   context-filter order or session state. Use an approved interactive capture route
   for those; never scrape credentials/cookies or bypass denied access.
