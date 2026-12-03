@@ -38,6 +38,10 @@ behavior; never inherit another migration's IDs, formulas, filters or totals.
   [Skill dependencies](references/DEPENDENCIES.md) before the affected phase.
   These are external skill dependencies, not copies bundled or automatically
   installed by this repository. Record missing capabilities explicitly.
+- If no Rayfin app exists, follow
+  [Rayfin bootstrap](references/RAYFIN_BOOTSTRAP.md) for the pinned CLI package,
+  feed, runtime, scaffolding command and generated-guidance handoff. Do not
+  require generated app files before creating the app.
 - Select Playwright, Computer Use or an explicitly recorded hybrid route using
   [Browser validation](references/BROWSER_VALIDATION.md). Both routes require
   approved authentication and the same acceptance scenarios.
@@ -78,7 +82,8 @@ behavior; never inherit another migration's IDs, formulas, filters or totals.
    never delete/recreate duplicates automatically. Validate deployed expressions
    and query actual measures, not just local formula copies.
 7. **Build the Rayfin dashboard.** Read the generated capability router and
-   installed version-matched docs. Apply required packs serially. Bind verified
+   installed version-matched docs; bootstrap a missing app using the reference
+   above first. Apply required packs serially. Bind verified
    live query shapes; implement source worksheet-specific filter/action scope,
    navigation, tooltips, reference lines, labels, formatting and date semantics.
    Preserve protected assets, delegated authorization and visible failure states.
@@ -168,6 +173,7 @@ Load only the reference needed for the current phase.
 
 | Reference | When to load |
 |---|---|
+| [Rayfin bootstrap](references/RAYFIN_BOOTSTRAP.md) | No generated app exists; install a pinned CLI and scaffold before reading app skills |
 | [Skill dependencies](references/DEPENDENCIES.md) | Required/conditional skills, acquisition boundaries and environment preflight |
 | [Browser validation](references/BROWSER_VALIDATION.md) | Playwright or Computer Use selection, authentication and runtime evidence |
 | [Toolkit commands](references/TOOLKIT_COMMANDS.md) | Optional generic inventory, export and comparison tools; adapter boundaries |

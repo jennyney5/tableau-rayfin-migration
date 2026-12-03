@@ -68,7 +68,7 @@ deployment occurs. Metadata-only screening is not part of this workflow.
 ## What is included
 
 - The reusable [migration skill](.github/skills/tableau-rayfin-migration/SKILL.md)
-  and six on-demand reference guides, including dependency setup and browser
+  and seven on-demand reference guides, including app bootstrap, dependency setup and browser
   validation options.
 - A separate evaluation skill, local evaluator, schemas, capability profile,
   seven-family blocker guidance, Public candidate catalog and customer ZIP builder.
@@ -114,6 +114,16 @@ Obtain external skills through an approved distribution and record the resolved
 versions/locations. Missing dependencies block the affected phase, not silently
 weaken acceptance. The evaluation-only workflow does not require these migration
 dependencies. Cloud writes and publication still require explicit authorization.
+
+### Create the first Rayfin app
+
+An existing app is not required. Follow
+[Rayfin bootstrap](.github/skills/tableau-rayfin-migration/references/RAYFIN_BOOTSTRAP.md)
+to install project-local `@microsoft/rayfin-cli@2.0.1` using the approved feed,
+verify Node/template/flags, and scaffold `blankapp` with Fabric authentication.
+The guide gives the complete init command and explains package-access blockers,
+cloud-write boundaries and the handoff to generated `AGENTS.md` and
+`capability-router` guidance.
 
 ### Browser validation options
 

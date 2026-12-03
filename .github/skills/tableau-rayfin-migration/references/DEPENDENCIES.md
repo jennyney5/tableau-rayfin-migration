@@ -24,6 +24,10 @@ migration, and evaluation must not trigger migration/cloud writes.
 
 ## Rayfin-generated dependencies
 
+For a new app, start with [Rayfin bootstrap](RAYFIN_BOOTSTRAP.md): it supplies
+the CLI package/feed, pinned version, supported runtime and init command.
+Generated guidance is an output of that step, not its prerequisite.
+
 Read the generated `AGENTS.md` and `capability-router` first. Follow that installed
 version's routing and names; a name absent in a newer version is not permission
 to invent a file or silently use old guidance.
