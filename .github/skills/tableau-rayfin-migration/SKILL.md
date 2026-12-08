@@ -17,6 +17,32 @@ This is a reusable workflow, not an app runbook, a Tableau expression compiler
 or a guarantee of unattended migration. Discover each report's schema and
 behavior; never inherit another migration's IDs, formulas, filters or totals.
 
+## Mandatory completion gate
+
+For an end-to-end migration, **visual and interaction validation is required,
+not an optional follow-up**. The choice is Playwright, Computer Use or an approved
+hybrid, not whether to validate. Include source visual/interaction capture and
+deployed target validation in the initial task plan and track them separately
+from build, numerical checks and deployment.
+
+Continue through steps 8-10 automatically within the approved scope. A successful
+build, numerical comparison, deployment or hosting URL is an intermediate result,
+not completion. Do not end with "ready for visual validation", offer to validate
+later, or require the user to say "continue" to start an already-authorized check.
+Immediately exercise the deployed app once ready. Request only genuinely missing
+access, sign-in, permission or a scope decision; never bypass approval.
+
+Before any completion handoff, persist the per-visual evidence and apply
+[the visual completion checklist](references/BROWSER_VALIDATION.md).
+If a required check cannot run or fails, fix and recheck within authorization,
+or report **migration incomplete / visual validation blocked or failed**, with
+the exact blocker, unfinished scenarios and next required action. Do not mark the
+migration task complete, call it fully migrated, or substitute a limited-scope
+handoff for passed visual validation. An explicit user pause or narrowed scope
+must remain a partial result with the omitted gates recorded, never a pass.
+This gate does not turn evaluation-only, export-only or comparison-only requests
+into an implementation/deployment workflow.
+
 ## Prerequisites
 
 - Original TWBX packages, authorization to inspect them, and a selected target.
@@ -123,8 +149,11 @@ behavior; never inherit another migration's IDs, formulas, filters or totals.
    filters/actions, rendering, responsiveness, reload and representative viewer
    access. Prefer repeatable Playwright tests for browser acceptance; Computer
    Use is an alternative when available and approved, not a required product.
-   Record the selected route, actual coverage and evidence against the exact
-   deployed version; build success alone does not establish a working app.
+   **Do not stop after deployment.** Execute mandatory visual/interaction checks
+   against the actual hosted app, compare source references and persist the
+   completion checklist before moving to step 10. Record the selected route,
+   actual coverage and evidence against the exact deployed version; build success
+   alone does not establish a working app.
 10. **Publish an honest decision and handoff.** Deliver an evidence index,
    full difference ledger with causes and exact source coordinates, coverage/unsupported-state
    matrix, and release decision. A command completing is not parity. Block
@@ -153,6 +182,7 @@ behavior; never inherit another migration's IDs, formulas, filters or totals.
 | Unsupported formula, Delta feature or state | Fail closed at that layer, record evidence and the exact missing capability. |
 | User interrupts browser activity | Yield, preserve partial status, and leave unobserved checks unverified. |
 | Required external skill or browser capability unavailable | Stop the affected phase, report the missing dependency and obtain approved setup or an explicitly equivalent route. Never claim an unavailable check passed. |
+| Build/deployment succeeds but visual validation is pending | Continue directly to deployed visual/interaction checks within authorization. Pending checks are unfinished work, not an optional next step or completed migration. |
 
 ## Output format
 
@@ -163,7 +193,12 @@ must identify its source/state and evidence resolution.
 |---|---|---|---|
 | Physical rows | pass / fail / blocked | row/hash ledger | exact sources/columns |
 | Worksheet calculations | pass / fail / partial | Tableau + target comparison | missing states/precision |
+| Visual rendering | pass / fail / blocked / unverified | source/target images and per-visual observations | missing views/states/deviations |
 | Dashboard interactions | pass / fail / unverified | observed runtime evidence | actions/viewer coverage |
+
+Always include the visual-rendering row and link the visual/interaction coverage
+ledger in a migration handoff. If required visual evidence is missing, lead with
+the incomplete/blocked status even if deployment succeeded.
 
 Set `full_migration_certified: false` until every approved acceptance gate passes.
 Never describe a report-specific adapter as a reusable compiler.

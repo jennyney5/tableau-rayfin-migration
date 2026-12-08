@@ -127,6 +127,19 @@ cloud-write boundaries and the handoff to generated `AGENTS.md` and
 
 ### Browser validation options
 
+**Visual and interaction validation is mandatory for an end-to-end migration.**
+The agent must continue from deployment into authorized validation without a
+second "continue" prompt. Playwright and Computer Use are execution choices,
+not alternatives to performing the checks. A build, live URL or numerical pass
+alone is not completion.
+
+Completion requires independent source references, matched-state inspection of
+every required deployed visual, hover/tooltip and interaction checks, persisted
+coverage/evidence and resolved or explicitly accepted differences. Missing access
+or tooling produces an **incomplete / blocked** outcome with the exact next
+required action, not "validation available on request." Evaluation-only and
+export-only tasks remain scoped to their requested work.
+
 Use [Playwright or Computer Use](.github/skills/tableau-rayfin-migration/references/BROWSER_VALIDATION.md)
 against the same approved runtime scenarios. Prefer project-local, versioned
 Playwright tests for repeatability; Playwright MCP is an optional interactive

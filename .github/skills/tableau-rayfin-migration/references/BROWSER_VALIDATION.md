@@ -1,5 +1,54 @@
 # Browser validation: Playwright or Computer Use
 
+## Required execution and completion checklist
+
+Visual/interaction validation is mandatory for end-to-end migration completion.
+The options below select the execution tool; they do not make validation optional.
+Schedule source capture and deployed target checks in the initial plan. Continue
+from deployment to these checks without waiting for a second user prompt when
+already authorized. Do not stop at an app URL, static spec validation, passing
+unit tests or a single landing-page screenshot.
+
+Before reporting completion, persist a private visual/interaction ledger and
+evidence index containing all of the following:
+
+1. **Coverage:** enumerate every migrated page, used worksheet/visual and
+   tooltip-only view, required saved/changed states and interactions. Track each
+   as pending, pass, fail, blocked, unverified, source-evidenced not applicable,
+   or owner-accepted deviation. A representative probe must identify what it
+   covers; it cannot silently stand in for unobserved visuals or overrides.
+2. **Independent source:** bind source images and observed interaction
+   expectations to the workbook version, state and mark identity. Reuse valid
+   independent captures when available; otherwise capture them through the
+   approved source route. XML, CSV and target screenshots alone are insufficient.
+3. **Rendered target:** inspect the actual deployed version for every required
+   visual/state. Compare layout, chart type, axes/domains, ordering, marks,
+   legends, labels, colors, formatting, reference lines, clipping and missing
+   content with the source. Save matched-state screenshots and explicit
+   expected/observed findings; screenshot creation without comparison is not
+   validation. Use rendered inspection and/or meaningful visual assertions,
+   not a screenshot file-existence assertion.
+4. **Interactions:** execute the per-visual hover/tooltip checklist below,
+   filter/action scope, parameter changes, drills/navigation, empty/reset states,
+   and required reload/viewer/responsive scenarios. Verify settled outcomes and
+   repeated full-density transitions, not only successful input actions.
+5. **Resolution:** record differences with evidence and disposition. Fix
+   in-scope defects, redeploy when needed, then rerun affected checks against the
+   final build. Prior-version screenshots cannot certify a changed deployment.
+   Explicitly accepted deviations remain deviations, not identical parity.
+6. **Decision:** retain source/target version bindings, route, browser/viewport,
+   scenario outcomes, evidence paths and unresolved issues in the release
+   record. No required item may remain pending, failed, blocked or unverified
+   for a completed migration. A not-applicable status needs source evidence;
+   a deviation needs explicit owner acceptance, not an agent assumption.
+
+If blocked by authentication, missing tools, inaccessible source evidence or a
+failed required scenario, ask for the specific necessary input/approval or report
+the concrete blocker. Keep the migration incomplete; do not turn missing
+validation into an optional recommendation, silently reduce scope or claim
+completion. Respect user pauses and refusals, leaving the unfinished gates
+explicit. Do not change permissions or cross tool restrictions to finish a check.
+
 Choose the route for the task's approved scenarios before acceptance.
 Playwright is preferred for repeatable browser checks. Computer Use is an
 alternative for approved desktop inspection or when a supported browser runner

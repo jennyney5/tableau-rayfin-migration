@@ -119,6 +119,14 @@ ledgers rather than only examples or summary counts.
 
 ## Release status
 
+Visual and interaction acceptance is a required migration completion gate,
+not only a condition for later certification/promotion. Apply the mandatory
+checklist in [Browser validation](BROWSER_VALIDATION.md), persist its ledger,
+and continue automatically after deployment within the existing authorization.
+A deployed-but-unvalidated app is an incomplete migration, not a successful
+migration with optional follow-up. Missing required evidence must be reported
+as blocked/unverified and must not be hidden behind a successful build or URL.
+
 Use [Browser validation](BROWSER_VALIDATION.md) for either Playwright or
 Computer Use. Record the route per scenario, distinguish a saved automated suite
 from interactive observation, and apply identical independent-evidence gates.
